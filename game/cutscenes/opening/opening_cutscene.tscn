@@ -57,6 +57,7 @@ text = "Skip"
 [node name="BackgroundMusic" type="AudioStreamPlayer" parent="." unique_id=1159798310]
 stream = ExtResource("2_mjews")
 volume_db = -10.0
+bus = &"Music"
 
 [node name="SlideTimer" type="Timer" parent="." unique_id=577852914]
 

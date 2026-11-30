@@ -15,6 +15,14 @@ run/main_scene="uid://kdrqblmnu7mg"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 
+[audio]
+
+buses/default_bus_layout="uid://cweaysucjb4fx"
+
+[autoload]
+
+AudioManager="*uid://d0fkmgb74ot32"
+
 [debug]
 
 gdscript/warnings/unassigned_variable=2
