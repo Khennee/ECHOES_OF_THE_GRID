@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://dkcc3gd7rxeep"]
+
+[ext_resource type="Script" uid="uid://c12tbi6yt2o0u" path="res://resources/items/item_data.gd" id="1_0of42"]
+
+[resource]
+script = ExtResource("1_0of42")
+id = &"vangrid_head"
+display_name = "VanGrid Head"
+description = "Head of a VanGrid"
+metadata/_custom_type_script = "uid://c12tbi6yt2o0u"

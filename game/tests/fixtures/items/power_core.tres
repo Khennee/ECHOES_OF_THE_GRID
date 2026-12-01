@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://ben0tr5065lx7"]
+
+[ext_resource type="Script" uid="uid://c12tbi6yt2o0u" path="res://resources/items/item_data.gd" id="1_6tjgy"]
+
+[resource]
+script = ExtResource("1_6tjgy")
+id = &"power_core"
+display_name = "Power Core"
+description = "Core that Powers"
+metadata/_custom_type_script = "uid://c12tbi6yt2o0u"

@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://bgihb05brnng6"]
+
+[ext_resource type="Script" uid="uid://c12tbi6yt2o0u" path="res://resources/items/item_data.gd" id="1_ll6y5"]
+
+[resource]
+script = ExtResource("1_ll6y5")
+id = &"maintenance_log"
+display_name = "Maintenance Log"
+description = "Log that maint"
+metadata/_custom_type_script = "uid://c12tbi6yt2o0u"
