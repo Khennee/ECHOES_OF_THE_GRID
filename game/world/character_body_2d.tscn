@@ -1,6 +1,5 @@
-[gd_scene format=3 uid="uid://b8ojx42rq0vyn"]
+[gd_scene format=3 uid="uid://co1hhmckj5jck"]
 
-[ext_resource type="Script" uid="uid://cm70bjjiay5pb" path="res://scripts/character_body_2d.gd" id="1_5u8j7"]
 [ext_resource type="Texture2D" uid="uid://cgncu2uakpv6o" path="res://assets/demo-character/Idle Choerry sheet.png" id="2_5u8j7"]
 [ext_resource type="Texture2D" uid="uid://bwv3ljukiwotx" path="res://assets/demo-character/Choerry sheet.png" id="3_uyc03"]
 
@@ -156,7 +155,6 @@ radius = 5.0
 height = 24.0
 
 [node name="CharacterBody2D" type="CharacterBody2D" unique_id=92173969]
-script = ExtResource("1_5u8j7")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1120635367]
 sprite_frames = SubResource("SpriteFrames_u716c")
@@ -165,3 +163,5 @@ animation = &"idle_back"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1050865968]
 position = Vector2(0, 1)
 shape = SubResource("CapsuleShape2D_wri1b")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=525161799]
