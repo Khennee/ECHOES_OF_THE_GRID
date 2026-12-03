@@ -7,4 +7,5 @@ script = ExtResource("1_ll6y5")
 id = &"maintenance_log"
 display_name = "Maintenance Log"
 description = "Log that maint"
+category = 1
 metadata/_custom_type_script = "uid://c12tbi6yt2o0u"
