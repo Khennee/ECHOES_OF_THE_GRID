@@ -16,10 +16,20 @@
 ---
 
 
-## Linear Issue
+## Linear Issues
 
-- **Issue ID:** SUP-XXX
-- **Issue URL:**
+<!-- Reference all user stories and sub-issues addressed by this PR. -->
+<!-- Add or remove entries as necessary. -->
+
+### User Stories
+
+- [SUP-XXX — US-XX.XX: User Story Title](ISSUE_URL)
+
+### Sub-issues
+
+- [SUP-XXX — Sub-issue Title](ISSUE_URL)
+
+<!-- If no sub-issues are applicable, indicate N/A. -->
 
 ## Summary
 
@@ -59,8 +69,10 @@
 
 ## Checklist
 
-- [ ] Associated Linear issue is referenced.
-- [ ] Linear acceptance criteria are satisfied.
+- [ ] PR title follows the required format and includes the Linear issue ID.
+- [ ] All relevant Linear user stories and sub-issues are referenced.
+- [ ] Acceptance criteria within the scope of this PR are satisfied.
+- [ ] Remaining work and known limitations are documented.
 - [ ] Changes follow project development standards.
 - [ ] `task check` passes locally.
 - [ ] Relevant tests have been added or updated.
@@ -68,4 +80,3 @@
 - [ ] Commit messages follow Conventional Commits.
 - [ ] No unrelated files or sensitive information are included.
 - [ ] Changes have been reviewed by the author.
-- [ ] PR title follows the required format and includes the Linear issue ID.
