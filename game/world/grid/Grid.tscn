@@ -1,8 +1,13 @@
 [gd_scene format=3 uid="uid://dshjrci5tvtub"]
 
 [ext_resource type="PackedScene" uid="uid://b8ojx42rq0vyn" path="res://features/player/character_body_2d.tscn" id="1_iabmq"]
+[ext_resource type="Script" uid="uid://7l74a1skrkan" path="res://world/grid/grid.gd" id="1_lfabw"]
+[ext_resource type="PackedScene" uid="uid://j70lwk4ft4fj" path="res://features/inventory/inventory_ui.tscn" id="3_usu1p"]
 
 [node name="Grid" type="Node2D" unique_id=357427607]
+script = ExtResource("1_lfabw")
 
 [node name="CharacterBody2D" parent="." unique_id=92173969 instance=ExtResource("1_iabmq")]
 position = Vector2(576, 324)
+
+[node name="InventoryUI" parent="." unique_id=804893675 instance=ExtResource("3_usu1p")]
