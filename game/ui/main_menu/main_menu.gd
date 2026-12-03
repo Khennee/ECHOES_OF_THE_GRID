@@ -7,7 +7,7 @@ var settings: Control
 
 func _ready() -> void:
 	$BackgroundMusic.play()
-
+	$CenterContainer/VBoxContainer/HBoxContainer/LoadGameButton.disabled = true
 	settings = SETTINGS_SCENE.instantiate()
 	add_child(settings)
 
