@@ -23,7 +23,7 @@
 
 ### User Stories
 
-- [SUP-XXX — US-XX.XX: User Story Title](ISSUE_URL)
+- [SUP-XXX: US-XX.XX: User Story Title](ISSUE_URL)
 
 ### Sub-issues
 
