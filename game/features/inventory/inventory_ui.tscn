@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://j70lwk4ft4fj"]
+
+[ext_resource type="Script" uid="uid://b6kki6e1gdrwk" path="res://features/inventory/inventory_ui.gd" id="1_oxdmm"]
+[ext_resource type="PackedScene" uid="uid://dk8wc5itd8dbs" path="res://features/inventory/inventory_screen.tscn" id="2_bsn2l"]
+
+[node name="InventoryUI" type="CanvasLayer" unique_id=804893675]
+process_mode = 3
+script = ExtResource("1_oxdmm")
+
+[node name="InventoryScreen" parent="." unique_id=1699586740 instance=ExtResource("2_bsn2l")]
+unique_name_in_owner = true
+
+[node name="InventoryButton" type="Button" parent="." unique_id=1083504398]
+unique_name_in_owner = true
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -83.0
+offset_bottom = 31.0
+grow_horizontal = 0
+focus_mode = 0
+text = "Inventory"
