@@ -31,7 +31,7 @@ func show_slide() -> void:
 
 func update_navigation() -> void:
 	$BackButton.visible = current_slide > 1
-	$NextButton.visible = current_slide < TOTAL_SLIDES
+	# $NextButton.visible = current_slide < TOTAL_SLIDES
 
 
 func next_slide() -> void:
