@@ -104,6 +104,11 @@ stretch_mode = 5
 unique_name_in_owner = true
 layout_mode = 2
 
+[node name="DetailSource" type="Label" parent="Frame/Margin/Layout/Body/Details" unique_id=1426705913]
+unique_name_in_owner = true
+layout_mode = 2
+autowrap_mode = 2
+
 [node name="DetailDescription" type="Label" parent="Frame/Margin/Layout/Body/Details" unique_id=1877188701]
 unique_name_in_owner = true
 layout_mode = 2
