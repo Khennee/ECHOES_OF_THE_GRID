@@ -1,0 +1,74 @@
+class_name InventoryScreen
+extends Control
+
+signal closed
+
+const _TAB_CATEGORIES := [ItemData.Category.EQUIPMENT, ItemData.Category.DOCUMENT]
+
+var _inventory: Inventory
+var _shown_items: Array[ItemData] = []
+
+@onready var _close_button: Button = %CloseButton
+@onready var _category_tabs: TabBar = %CategoryTabs
+@onready var _item_list: ItemList = %ItemList
+@onready var _empty_label: Label = %EmptyLabel
+@onready var _detail_icon: TextureRect = %DetailIcon
+@onready var _detail_name: Label = %DetailName
+@onready var _detail_description: Label = %DetailDescription
+
+
+func _ready() -> void:
+	_close_button.pressed.connect(_on_close_button_pressed)
+	_category_tabs.tab_changed.connect(_on_tab_changed)
+	_item_list.item_selected.connect(_on_item_selected)
+	_refresh()
+
+
+func set_inventory(inventory: Inventory) -> void:
+	_inventory = inventory
+	_inventory.item_added.connect(_on_inventory_changed)
+	_inventory.item_removed.connect(_on_inventory_changed)
+	_refresh()
+
+
+func _refresh() -> void:
+	_item_list.clear()
+	var category: ItemData.Category = _TAB_CATEGORIES[_category_tabs.current_tab]
+	if _inventory == null:
+		_shown_items = []
+	else:
+		_shown_items = _inventory.get_items_by_category(category)
+	for item in _shown_items:
+		_item_list.add_item(item.display_name, item.icon)
+	_empty_label.visible = _shown_items.is_empty()
+	_item_list.visible = not _shown_items.is_empty()
+	_clear_details()
+
+
+func _show_details(item: ItemData) -> void:
+	_detail_icon.texture = item.icon
+	_detail_name.text = item.display_name
+	_detail_description.text = item.description
+
+
+func _clear_details() -> void:
+	_detail_icon.texture = null
+	_detail_name.text = ""
+	_detail_description.text = ""
+
+
+func _on_inventory_changed(_item: ItemData) -> void:
+	_refresh()
+
+
+func _on_tab_changed(_tab: int) -> void:
+	_refresh()
+
+
+func _on_item_selected(index: int) -> void:
+	_show_details(_shown_items[index])
+
+
+func _on_close_button_pressed() -> void:
+	hide()
+	closed.emit()
