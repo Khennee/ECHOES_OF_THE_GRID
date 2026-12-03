@@ -21,7 +21,7 @@ buses/default_bus_layout="uid://cweaysucjb4fx"
 
 [autoload]
 
-AudioManager="*uid://d0fkmgb74ot32"
+AudioManager="*res://core/autoload/audio_manager.gd"
 
 [debug]
 
