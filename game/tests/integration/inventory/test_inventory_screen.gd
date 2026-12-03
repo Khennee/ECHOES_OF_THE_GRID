@@ -113,3 +113,35 @@ func test_close_button_hides_screen_and_emits_closed() -> void:
 
 	assert_false(_screen.visible, "Screen should hide after Close")
 	assert_signal_emitted(_screen, "closed")
+
+
+# --- open / close / toggle ---
+
+
+func test_open_shows_screen_and_emits_opened() -> void:
+	_screen.hide()
+	watch_signals(_screen)
+
+	_screen.open()
+
+	assert_true(_screen.visible, "Screen should show after open()")
+	assert_signal_emitted(_screen, "opened")
+
+
+func test_toggle_switches_between_open_and_closed() -> void:
+	_screen.hide()
+
+	_screen.toggle()
+	assert_true(_screen.visible, "First toggle should open")
+
+	_screen.toggle()
+	assert_false(_screen.visible, "Second toggle should close")
+
+
+func test_open_when_already_open_does_not_emit_again() -> void:
+	_screen.open()
+	watch_signals(_screen)
+
+	_screen.open()
+
+	assert_signal_not_emitted(_screen, "opened")

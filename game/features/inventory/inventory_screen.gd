@@ -2,6 +2,7 @@ class_name InventoryScreen
 extends Control
 
 signal closed
+signal opened
 
 const _TAB_CATEGORIES := [ItemData.Category.EQUIPMENT, ItemData.Category.DOCUMENT]
 
@@ -29,6 +30,27 @@ func set_inventory(inventory: Inventory) -> void:
 	_inventory.item_added.connect(_on_inventory_changed)
 	_inventory.item_removed.connect(_on_inventory_changed)
 	_refresh()
+
+
+func open() -> void:
+	if visible:
+		return
+	show()
+	opened.emit()
+
+
+func close() -> void:
+	if not visible:
+		return
+	hide()
+	closed.emit()
+
+
+func toggle() -> void:
+	if visible:
+		close()
+	else:
+		open()
 
 
 func _refresh() -> void:
@@ -70,5 +92,4 @@ func _on_item_selected(index: int) -> void:
 
 
 func _on_close_button_pressed() -> void:
-	hide()
-	closed.emit()
+	close()
