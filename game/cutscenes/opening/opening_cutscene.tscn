@@ -1,7 +1,65 @@
 [gd_scene format=3 uid="uid://dain8gpj8034j"]
 
 [ext_resource type="Script" uid="uid://b7un7wlgwqcel" path="res://cutscenes/opening/opening_cutscene.gd" id="1_ibiqp"]
+[ext_resource type="Texture2D" uid="uid://b8m7ycshjpebd" path="res://assets/ui/elements/icons/icon_gear.png" id="2_ejth0"]
 [ext_resource type="AudioStream" uid="uid://cjnylhkpnauqv" path="res://assets/audio/music/opening-cutscene-bg.mp3" id="2_mjews"]
+[ext_resource type="Script" uid="uid://c2klo01jxxcaw" path="res://cutscenes/opening/subtitle_controller.gd" id="2_vrqrq"]
+[ext_resource type="Texture2D" uid="uid://d3e7mw2tkmyie" path="res://assets/ui/elements/icons/icon_right.png" id="3_qpxul"]
+[ext_resource type="Texture2D" uid="uid://dtg7njkbb2tkr" path="res://assets/ui/elements/icons/icon_play.png" id="4_qpxul"]
+[ext_resource type="Texture2D" uid="uid://bt2onrwtpaibl" path="res://assets/ui/elements/icons/icon_left.png" id="4_tpcd2"]
+[ext_resource type="FontFile" uid="uid://cmwah2gcyxjos" path="res://assets/ui/fonts/press_start_2p/PressStart2P-Regular.ttf" id="5_vrqrq"]
+[ext_resource type="Texture2D" uid="uid://c535ky28doxtl" path="res://assets/ui/elements/icons/icon_play_back.png" id="6_tpcd2"]
+[ext_resource type="Texture2D" uid="uid://dvphgk8cv2aqs" path="res://assets/ui/elements/buttons/button_accent_normal.png" id="6_ukngk"]
+[ext_resource type="Texture2D" uid="uid://dkdo0xgoldanp" path="res://assets/ui/elements/buttons/button_accent_pressed.png" id="7_rnp6s"]
+[ext_resource type="Texture2D" uid="uid://bnjg4p05nwuka" path="res://assets/ui/elements/buttons/button_accent_hover.png" id="8_lkd3a"]
+[ext_resource type="Texture2D" uid="uid://do4kq53vw0ksl" path="res://assets/ui/elements/buttons/button_accent_disabled.png" id="9_we2nj"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ukngk"]
+bg_color = Color(0, 0, 0, 0.8)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_v42pr"]
+texture = ExtResource("2_ejth0")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_d12hf"]
+texture = ExtResource("2_ejth0")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ewws8"]
+texture = ExtResource("2_ejth0")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_mynfs"]
+texture = ExtResource("2_ejth0")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_lkd3a"]
+texture = ExtResource("3_qpxul")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_rnp6s"]
+texture = ExtResource("4_qpxul")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_qpxul"]
+texture = ExtResource("3_qpxul")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_tpcd2"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_kvjrl"]
+texture = ExtResource("4_tpcd2")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2cp5a"]
+texture = ExtResource("6_tpcd2")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ukngk"]
+texture = ExtResource("4_tpcd2")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_vstul"]
+texture = ExtResource("6_ukngk")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_oacp7"]
+texture = ExtResource("7_rnp6s")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_binrd"]
+texture = ExtResource("8_lkd3a")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7k124"]
+texture = ExtResource("9_we2nj")
 
 [node name="OpeningCutscene" type="Control" unique_id=839087471]
 layout_mode = 3
@@ -22,25 +80,80 @@ grow_vertical = 2
 expand_mode = 1
 stretch_mode = 6
 
-[node name="Subtitle" type="Label" parent="." unique_id=857109321]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 23.0
+[node name="SubtitleContainer" type="PanelContainer" parent="." unique_id=708012766]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.1
+anchor_top = 0.75
+anchor_right = 0.9
+anchor_bottom = 0.9
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_ukngk")
+script = ExtResource("2_vrqrq")
+subtitle_path = "res://cutscenes/opening/subtitles.json"
+
+[node name="MarginContainer" type="MarginContainer" parent="SubtitleContainer" unique_id=1173266122]
+layout_mode = 2
+
+[node name="SubtitleLabel" type="Label" parent="SubtitleContainer/MarginContainer" unique_id=857109321]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("5_vrqrq")
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="SettingsButton" type="Button" parent="." unique_id=1702681367]
+custom_minimum_size = Vector2(35, 35)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.06
+anchor_top = 0.09
+anchor_right = 0.06
+anchor_bottom = 0.09
+offset_left = -45.119995
+offset_top = -36.320004
+offset_right = -15.119995
+offset_bottom = -6.3199997
+theme_override_styles/normal = SubResource("StyleBoxTexture_v42pr")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_d12hf")
+theme_override_styles/hover = SubResource("StyleBoxTexture_ewws8")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_mynfs")
 
 [node name="NextButton" type="Button" parent="." unique_id=74965121]
-custom_minimum_size = Vector2(100, 50)
+custom_minimum_size = Vector2(50, 50)
 layout_mode = 1
 anchors_preset = 3
 anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -100.0
-offset_top = -88.0
-offset_bottom = -38.0
+offset_left = -82.0
+offset_top = -138.0
+offset_right = -32.0
+offset_bottom = -88.0
 grow_horizontal = 0
 grow_vertical = 0
-text = "Next"
+theme_override_styles/normal = SubResource("StyleBoxTexture_lkd3a")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_rnp6s")
+theme_override_styles/hover = SubResource("StyleBoxTexture_qpxul")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_tpcd2")
+
+[node name="BackButton" type="Button" parent="." unique_id=2105879807]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 30.0
+offset_top = -138.0
+offset_right = 80.0
+offset_bottom = -88.0
+grow_vertical = 0
+theme_override_styles/normal = SubResource("StyleBoxTexture_kvjrl")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_2cp5a")
+theme_override_styles/hover = SubResource("StyleBoxTexture_ukngk")
 
 [node name="SkipButton" type="Button" parent="." unique_id=1126814881]
 custom_minimum_size = Vector2(150, 50)
@@ -52,13 +165,21 @@ offset_left = -150.0
 offset_top = 21.0
 offset_bottom = 71.0
 grow_horizontal = 0
-text = "Skip"
+theme_override_fonts/font = ExtResource("5_vrqrq")
+theme_override_styles/normal = SubResource("StyleBoxTexture_vstul")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_oacp7")
+theme_override_styles/hover = SubResource("StyleBoxTexture_binrd")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_7k124")
+text = "SKIP"
 
 [node name="BackgroundMusic" type="AudioStreamPlayer" parent="." unique_id=1159798310]
 stream = ExtResource("2_mjews")
 volume_db = -10.0
+bus = &"Music"
 
 [node name="SlideTimer" type="Timer" parent="." unique_id=577852914]
 
+[connection signal="pressed" from="SettingsButton" to="." method="_on_settings_button_pressed"]
 [connection signal="pressed" from="NextButton" to="." method="_on_next_button_pressed"]
+[connection signal="pressed" from="BackButton" to="." method="_on_back_button_pressed"]
 [connection signal="pressed" from="SkipButton" to="." method="_on_skip_button_pressed"]
