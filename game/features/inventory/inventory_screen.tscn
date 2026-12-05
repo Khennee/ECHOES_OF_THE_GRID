@@ -1,0 +1,116 @@
+[gd_scene format=3 uid="uid://dk8wc5itd8dbs"]
+
+[ext_resource type="Script" uid="uid://c517p8dixg11k" path="res://features/inventory/inventory_screen.gd" id="1_ej2ax"]
+
+[node name="InventoryScreen" type="Control" unique_id=1699586740]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ej2ax")
+metadata/_edit_use_anchors_ = true
+
+[node name="Dimmer" type="ColorRect" parent="." unique_id=402170540]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.06666667, 0.09411765, 0.15294118, 0.74509805)
+metadata/_edit_use_anchors_ = true
+
+[node name="Frame" type="PanelContainer" parent="." unique_id=299054053]
+custom_minimum_size = Vector2(720, 420)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Margin" type="MarginContainer" parent="Frame" unique_id=659645127]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="Layout" type="VBoxContainer" parent="Frame/Margin" unique_id=1183746201]
+layout_mode = 2
+
+[node name="Header" type="HBoxContainer" parent="Frame/Margin/Layout" unique_id=1527390846]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Frame/Margin/Layout/Header" unique_id=874120395]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "INVENTORY"
+
+[node name="CloseButton" type="Button" parent="Frame/Margin/Layout/Header" unique_id=2039417658]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Close"
+
+[node name="CategoryTabs" type="TabBar" parent="Frame/Margin/Layout" unique_id=77057712]
+unique_name_in_owner = true
+layout_mode = 2
+current_tab = 0
+tab_count = 2
+tab_0/title = "Equipment"
+tab_1/title = "Documents"
+
+[node name="Body" type="HBoxContainer" parent="Frame/Margin/Layout" unique_id=603743413]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ListArea" type="MarginContainer" parent="Frame/Margin/Layout/Body" unique_id=1273061887]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ItemList" type="ItemList" parent="Frame/Margin/Layout/Body/ListArea" unique_id=1144980847]
+unique_name_in_owner = true
+layout_mode = 2
+fixed_icon_size = Vector2i(32, 32)
+
+[node name="EmptyLabel" type="Label" parent="Frame/Margin/Layout/Body/ListArea" unique_id=758253526]
+unique_name_in_owner = true
+layout_mode = 2
+text = "No items recovered"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Details" type="VBoxContainer" parent="Frame/Margin/Layout/Body" unique_id=1385084824]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.5
+
+[node name="DetailIcon" type="TextureRect" parent="Frame/Margin/Layout/Body/Details" unique_id=246059214]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="DetailName" type="Label" parent="Frame/Margin/Layout/Body/Details" unique_id=180168708]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="DetailSource" type="Label" parent="Frame/Margin/Layout/Body/Details" unique_id=1426705913]
+unique_name_in_owner = true
+layout_mode = 2
+autowrap_mode = 2
+
+[node name="DetailDescription" type="Label" parent="Frame/Margin/Layout/Body/Details" unique_id=1877188701]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+autowrap_mode = 2
