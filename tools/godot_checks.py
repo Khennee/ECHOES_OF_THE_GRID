@@ -114,31 +114,10 @@ def run_godot(*arguments):
 
 
 def run_static_analysis():
-    scripts = sorted(
-        script
-        for script in PROJECT.rglob("*.gd")
-        if not any(
-            part in {"addons", ".godot", "builds", "exports"}
-            for part in script.relative_to(PROJECT).parts
-        )
+    return run_godot(
+        "--script",
+        "res://tests/validation/static_analysis.gd",
     )
-
-    for script in scripts:
-        relative_path = script.relative_to(PROJECT).as_posix()
-
-        print(f"Checking {relative_path}", flush=True)
-
-        result = run_godot(
-            "--script",
-            f"res://{relative_path}",
-            "--check-only",
-        )
-
-        if result != 0:
-            return result
-
-    print(f"Successfully checked {len(scripts)} scripts.")
-    return 0
 
 
 def run_tests():
