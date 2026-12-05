@@ -1,8 +1,16 @@
 [gd_scene format=3 uid="uid://dshjrci5tvtub"]
 
 [ext_resource type="PackedScene" uid="uid://b8ojx42rq0vyn" path="res://features/player/character_body_2d.tscn" id="1_iabmq"]
+[ext_resource type="Texture2D" uid="uid://ceagu7ar8ef68" path="res://assets/demo-character/demo-BG.jpg" id="2_8qhj6"]
 
 [node name="Grid" type="Node2D" unique_id=357427607]
 
 [node name="CharacterBody2D" parent="." unique_id=92173969 instance=ExtResource("1_iabmq")]
 position = Vector2(576, 324)
+scale = Vector2(2.5, 2.5)
+
+[node name="DemoBg" type="Sprite2D" parent="." unique_id=1487265482]
+z_index = -1
+position = Vector2(704.5, 844.7356)
+scale = Vector2(2.364407, 2.364407)
+texture = ExtResource("2_8qhj6")

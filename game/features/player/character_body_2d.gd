@@ -1,6 +1,6 @@
 extends CharacterBody2D
 
-@export var speed = 50
+@export var speed = 225
 var input_dir = Vector2.ZERO
 var movement_dir = ""
 

@@ -165,3 +165,5 @@ animation = &"idle_back"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1050865968]
 position = Vector2(0, 1)
 shape = SubResource("CapsuleShape2D_wri1b")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1843761369]
