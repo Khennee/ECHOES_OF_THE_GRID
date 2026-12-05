@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://dshjrci5tvtub"]
+
+[ext_resource type="PackedScene" uid="uid://b8ojx42rq0vyn" path="res://features/player/character_body_2d.tscn" id="1_iabmq"]
+
+[node name="Grid" type="Node2D" unique_id=357427607]
+
+[node name="CharacterBody2D" parent="." unique_id=92173969 instance=ExtResource("1_iabmq")]
+position = Vector2(576, 324)

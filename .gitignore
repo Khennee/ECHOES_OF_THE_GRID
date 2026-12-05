@@ -37,3 +37,8 @@ Desktop.ini
 
 # Local editor history
 .history/
+
+# Godot GDExtension temporary libraries
+game/addons/**/~*.dll
+game/addons/**/~*.so
+game/addons/**/~*.dylib
