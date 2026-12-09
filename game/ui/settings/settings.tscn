@@ -1,0 +1,130 @@
+[gd_scene format=3 uid="uid://s13tlt51ecqs"]
+
+[ext_resource type="Script" uid="uid://d1lirhhdoetqc" path="res://ui/settings/settings.gd" id="1_bjc66"]
+[ext_resource type="Texture2D" uid="uid://57cfvengeiql" path="res://assets/ui/elements/panels/panel.png" id="2_ryoa4"]
+[ext_resource type="FontFile" uid="uid://cmwah2gcyxjos" path="res://assets/ui/fonts/press_start_2p/PressStart2P-Regular.ttf" id="3_eenmm"]
+[ext_resource type="Texture2D" uid="uid://cbfkvq7kiagpy" path="res://assets/ui/elements/icons/icon_sound.png" id="3_h58ci"]
+[ext_resource type="Texture2D" uid="uid://b4gn28rkovntk" path="res://assets/ui/elements/buttons/exit_button_accent_normal.png" id="4_h58ci"]
+[ext_resource type="Texture2D" uid="uid://b3k17jve7n1nc" path="res://assets/ui/elements/buttons/exit_button_accent_pressed.png" id="5_8uhoi"]
+[ext_resource type="Texture2D" uid="uid://cg8j05813ylq0" path="res://assets/ui/elements/buttons/exit_button_accent_hover.png" id="6_winn6"]
+[ext_resource type="Texture2D" uid="uid://ck3elrr50e1sq" path="res://assets/ui/elements/buttons/exit_button_accent_disabled.png" id="7_ew8al"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_grsag"]
+texture = ExtResource("4_h58ci")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_f4uyv"]
+texture = ExtResource("5_8uhoi")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6tjkp"]
+texture = ExtResource("6_winn6")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7urpo"]
+texture = ExtResource("7_ew8al")
+
+[node name="Settings" type="Control" unique_id=582758871]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_bjc66")
+
+[node name="BackgroundPanel" type="TextureRect" parent="." unique_id=73990791]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -119.0
+offset_top = -114.0
+offset_right = 119.0
+offset_bottom = 114.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_ryoa4")
+
+[node name="SettingsContainer" type="CenterContainer" parent="." unique_id=1743654185]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -59.5
+offset_top = -68.5
+offset_right = 59.5
+offset_bottom = 68.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="SettingsContainer" unique_id=184271601]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="MasterVolumeLabel" type="Label" parent="SettingsContainer/VBoxContainer" unique_id=1976146044]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_eenmm")
+theme_override_font_sizes/font_size = 12
+text = "Master"
+
+[node name="MasterVolumeSlider" type="HSlider" parent="SettingsContainer/VBoxContainer" unique_id=1988700922]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+theme_override_icons/grabber = ExtResource("3_h58ci")
+max_value = 1.0
+step = 0.01
+
+[node name="Spacer3" type="Control" parent="SettingsContainer/VBoxContainer" unique_id=1753015245]
+custom_minimum_size = Vector2(0, 12)
+layout_mode = 2
+
+[node name="MusicVolumeLabel" type="Label" parent="SettingsContainer/VBoxContainer" unique_id=357821131]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_eenmm")
+theme_override_font_sizes/font_size = 12
+text = "Music"
+
+[node name="MusicSlider" type="HSlider" parent="SettingsContainer/VBoxContainer" unique_id=459895103]
+layout_mode = 2
+theme_override_icons/grabber = ExtResource("3_h58ci")
+max_value = 1.0
+step = 0.01
+
+[node name="Spacer2" type="Control" parent="SettingsContainer/VBoxContainer" unique_id=552465957]
+custom_minimum_size = Vector2(0, 12)
+layout_mode = 2
+
+[node name="SFXVolumeLabel" type="Label" parent="SettingsContainer/VBoxContainer" unique_id=261734365]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_eenmm")
+theme_override_font_sizes/font_size = 12
+text = "SFX"
+
+[node name="SFXSlider" type="HSlider" parent="SettingsContainer/VBoxContainer" unique_id=869727009]
+layout_mode = 2
+theme_override_icons/grabber = ExtResource("3_h58ci")
+max_value = 1.0
+step = 0.01
+
+[node name="Spacer" type="Control" parent="SettingsContainer/VBoxContainer" unique_id=1518743690]
+custom_minimum_size = Vector2(0, 12)
+layout_mode = 2
+
+[node name="CloseSettingsButton" type="Button" parent="SettingsContainer/VBoxContainer" unique_id=1473194242]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_eenmm")
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxTexture_grsag")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_f4uyv")
+theme_override_styles/hover = SubResource("StyleBoxTexture_6tjkp")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_7urpo")
+text = "CLOSE"
+
+[connection signal="value_changed" from="SettingsContainer/VBoxContainer/MasterVolumeSlider" to="." method="_on_master_volume_slider_value_changed"]
+[connection signal="value_changed" from="SettingsContainer/VBoxContainer/MusicSlider" to="." method="_on_music_slider_value_changed"]
+[connection signal="value_changed" from="SettingsContainer/VBoxContainer/SFXSlider" to="." method="_on_sfx_slider_value_changed"]
+[connection signal="pressed" from="SettingsContainer/VBoxContainer/CloseSettingsButton" to="." method="_on_close_settings_button_pressed"]
