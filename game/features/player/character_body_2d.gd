@@ -56,6 +56,18 @@ func player_animation():
 		elif movement_dir == "down":
 			$AnimatedSprite2D.play("idle_front")
 
+
+func get_facing_direction() -> Vector2:
+	match movement_dir:
+		"left":
+			return Vector2.LEFT
+		"right":
+			return Vector2.RIGHT
+		"up":
+			return Vector2.UP
+		_:
+			return Vector2.DOWN
+
 #func player_movement():
 #if Input.is_action_pressed("up"):
 #velocity.y = - SPEED
