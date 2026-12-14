@@ -51,3 +51,13 @@ func _update_blocker(new_state: State) -> void:
 	if blocker_shape == null:
 		return
 	blocker_shape.set_deferred("disabled", new_state == State.OPEN)
+
+
+func get_prompt(_by: Node) -> String:
+	match state:
+		State.CLOSED:
+			return "Open"
+		State.OPEN:
+			return "Close"
+		_:
+			return "Locked"

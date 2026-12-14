@@ -8,6 +8,8 @@ signal interacted(by: Node)
 ## Physics layer 2 is reserved for interactables.
 const INTERACTABLE_LAYER: int = 2
 
+const HIGHLIGHT_COLOR: Color = Color(1.0, 0.95, 0.5)
+
 @export var prompt_text: String = "Interact"
 
 
@@ -19,6 +21,14 @@ func _ready() -> void:
 
 func can_interact(_by: Node) -> bool:
 	return true
+
+
+func get_prompt(_by: Node) -> String:
+	return prompt_text
+
+
+func set_highlighted(on: bool) -> void:
+	modulate = HIGHLIGHT_COLOR if on else Color.WHITE
 
 
 func interact(by: Node) -> void:

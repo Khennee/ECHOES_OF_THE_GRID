@@ -4,9 +4,12 @@ extends Area2D
 ## (the shape of this Area2D) and in front of the player (facing angle),
 ## and triggers it once per "interact" press.
 
+signal target_changed(target: Interactable)
+
 ## Half of the field of view in front of the player, in degrees.
 @export_range(0.0, 180.0) var facing_half_angle: float = 60.0
 
+var _current_target: Interactable
 var _body: Node2D
 
 
@@ -41,3 +44,15 @@ func get_best_target() -> Interactable:
 			best = candidate
 			best_distance = to_target.length()
 	return best
+
+
+func _physics_process(_delta: float) -> void:
+	var best: Interactable = get_best_target()
+	if best == _current_target:
+		return
+	if is_instance_valid(_current_target):
+		_current_target.set_highlighted(false)
+	_current_target = best
+	if best != null:
+		best.set_highlighted(true)
+	target_changed.emit(best)
