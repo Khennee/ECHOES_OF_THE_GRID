@@ -158,7 +158,7 @@ height = 24.0
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1120635367]
 sprite_frames = SubResource("SpriteFrames_u716c")
-animation = &"idle_back"
+animation = &"idle_front"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1050865968]
 position = Vector2(0, 1)
