@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://bq7oags1p57a6"]
+
+[ext_resource type="PackedScene" uid="uid://b8ojx42rq0vyn" path="res://features/player/character_body_2d.tscn" id="1_g44kl"]
+[ext_resource type="PackedScene" uid="uid://brtuvd1juy00q" path="res://features/interaction/door/door.tscn" id="2_kka42"]
+
+[node name="TestRoom" type="Node2D" unique_id=1471356491]
+
+[node name="CharacterBody2D" parent="." unique_id=92173969 instance=ExtResource("1_g44kl")]
+
+[node name="Door" parent="." unique_id=1906948822 instance=ExtResource("2_kka42")]
+position = Vector2(60, 0)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=413104970]
+position = Vector2(30, 0)
+zoom = Vector2(4, 4)
