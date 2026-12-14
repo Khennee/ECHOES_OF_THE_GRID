@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://brtuvd1juy00q"]
+
+[ext_resource type="Script" uid="uid://dn808ydfbi28u" path="res://features/interaction/door/door.gd" id="1_1u8oy"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_t6ehh"]
+size = Vector2(24, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nnw26"]
+size = Vector2(16, 32)
+
+[node name="Door" type="Area2D" unique_id=1906948822 node_paths=PackedStringArray("blocker_shape")]
+script = ExtResource("1_1u8oy")
+blocker_shape = NodePath("Blocker/BlockerShape")
+
+[node name="Placeholder" type="ColorRect" parent="." unique_id=2079785622]
+offset_left = -8.0
+offset_top = -16.0
+offset_right = 8.0
+offset_bottom = 16.0
+color = Color(0.6117647, 0.9019608, 1, 1)
+
+[node name="InteractionShape" type="CollisionShape2D" parent="." unique_id=1621132160]
+shape = SubResource("RectangleShape2D_t6ehh")
+
+[node name="Blocker" type="StaticBody2D" parent="." unique_id=2056706945]
+
+[node name="BlockerShape" type="CollisionShape2D" parent="Blocker" unique_id=529794979]
+shape = SubResource("RectangleShape2D_nnw26")
