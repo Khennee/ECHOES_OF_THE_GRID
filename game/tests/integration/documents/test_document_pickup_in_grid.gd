@@ -34,6 +34,29 @@ func test_grid_has_a_document_pickup() -> void:
 	assert_false(_grid.inventory.has_item(&"vangrid_service_log"), "Not collected yet")
 
 
+func test_grid_has_two_documents_with_props() -> void:
+	var memo: ItemPickup = _grid.get_node("StorageIntakeMemo")
+
+	assert_true(memo.item is DocumentData, "Memo should be a document")
+	assert_ne(memo.item.id, _pickup.item.id, "The two documents should be different")
+	for pickup: ItemPickup in [_pickup, memo]:
+		assert_not_null(pickup.prop_texture, "%s should have a world prop" % pickup.name)
+		assert_not_null(pickup.pickup_sound, "%s should have a pickup sound" % pickup.name)
+
+
+func test_both_documents_appear_in_documents_tab() -> void:
+	var memo: ItemPickup = _grid.get_node("StorageIntakeMemo")
+	_collect_service_log()
+	memo.collect()
+
+	var screen: InventoryScreen = _grid.get_node("InventoryUI").get_node("%InventoryScreen")
+	var tabs: TabBar = screen.get_node("%CategoryTabs")
+	var item_list: ItemList = screen.get_node("%ItemList")
+	tabs.current_tab = DOCUMENTS_TAB
+
+	assert_eq(item_list.item_count, 2, "Both documents should be listed")
+
+
 func test_collecting_puts_document_in_inventory() -> void:
 	_collect_service_log()
 

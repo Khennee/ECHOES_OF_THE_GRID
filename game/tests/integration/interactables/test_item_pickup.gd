@@ -54,6 +54,18 @@ func test_item_with_icon_replaces_placeholder() -> void:
 	assert_eq(sprite.texture, icon, "Pickup should show the item's own icon")
 
 
+func test_prop_texture_is_shown_at_full_size() -> void:
+	var prop := PlaceholderTexture2D.new()
+	var pickup: ItemPickup = PICKUP_SCENE.instantiate()
+	pickup.item = _service_log
+	pickup.prop_texture = prop
+	add_child_autofree(pickup)
+
+	var sprite: Sprite2D = pickup.get_node("Sprite2D")
+	assert_eq(sprite.texture, prop, "Prop should be used as the world sprite")
+	assert_eq(sprite.scale, Vector2.ONE, "Prop art is drawn at world scale, so no shrinking")
+
+
 # --- range ---
 
 
@@ -101,6 +113,23 @@ func test_interact_out_of_range_does_nothing() -> void:
 
 	assert_signal_not_emitted(_pickup, "collected")
 	assert_false(_pickup.is_queued_for_deletion(), "Pickup should stay in the world")
+
+
+func test_collecting_plays_pickup_sound() -> void:
+	var sound := AudioStreamWAV.new()
+	_pickup.pickup_sound = sound
+
+	_pickup.collect()
+
+	assert_eq(AudioManager.sfx_player.stream, sound, "Pickup sound should play on collect")
+
+
+func test_collecting_without_sound_plays_nothing_new() -> void:
+	var before: AudioStream = AudioManager.sfx_player.stream
+
+	_pickup.collect()
+
+	assert_eq(AudioManager.sfx_player.stream, before, "No sound set, so nothing new plays")
 
 
 func test_pickup_without_item_does_not_emit() -> void:

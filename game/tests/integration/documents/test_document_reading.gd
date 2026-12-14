@@ -48,6 +48,24 @@ func test_document_shows_where_it_was_found() -> void:
 	assert_eq(_detail_source.text, "Found at: Maintenance Bay")
 
 
+func test_long_document_text_scrolls_inside_the_panel() -> void:
+	var long_log: DocumentData = _service_log.duplicate()
+	long_log.id = &"long_service_log"
+	long_log.content = "Unit record entry, checked and logged by maintenance. ".repeat(40)
+	var inventory := Inventory.new()
+	inventory.add_item(long_log)
+	_screen.set_inventory(inventory)
+	_screen.show()
+	_select_first_document()
+	await wait_process_frames(3)
+
+	var scroll := _detail_description.get_parent() as ScrollContainer
+	assert_not_null(scroll, "Document text should sit inside a ScrollContainer")
+	assert_gt(_detail_description.size.y, scroll.size.y, "Long text is taller than the panel")
+	assert_true(scroll.get_v_scroll_bar().visible, "A scrollbar should appear for long text")
+	assert_lte(_detail_description.size.x, scroll.size.x, "Text should wrap, not run off the side")
+
+
 # --- equipment is unchanged ---
 
 
