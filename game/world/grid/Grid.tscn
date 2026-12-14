@@ -5,6 +5,10 @@
 [ext_resource type="PackedScene" uid="uid://j70lwk4ft4fj" path="res://features/inventory/inventory_ui.tscn" id="3_usu1p"]
 [ext_resource type="PackedScene" path="res://world/interactables/item_pickup.tscn" id="4_pickup"]
 [ext_resource type="Resource" path="res://resources/documents/vangrid_service_log.tres" id="5_svclog"]
+[ext_resource type="Resource" path="res://resources/documents/storage_intake_memo.tres" id="6_memo"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/documents/prop_datapad.png" id="7_padprop"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/documents/prop_memo.png" id="8_memoprop"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/document_pickup.wav" id="9_docsfx"]
 
 [node name="Grid" type="Node2D" unique_id=357427607]
 script = ExtResource("1_lfabw")
@@ -15,5 +19,13 @@ position = Vector2(576, 324)
 [node name="VanGridServiceLog" parent="." instance=ExtResource("4_pickup")]
 position = Vector2(680, 324)
 item = ExtResource("5_svclog")
+prop_texture = ExtResource("7_padprop")
+pickup_sound = ExtResource("9_docsfx")
+
+[node name="StorageIntakeMemo" parent="." instance=ExtResource("4_pickup")]
+position = Vector2(470, 300)
+item = ExtResource("6_memo")
+prop_texture = ExtResource("8_memoprop")
+pickup_sound = ExtResource("9_docsfx")
 
 [node name="InventoryUI" parent="." unique_id=804893675 instance=ExtResource("3_usu1p")]

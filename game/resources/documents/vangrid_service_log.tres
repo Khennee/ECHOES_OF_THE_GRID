@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="DocumentData" format=3]
 
 [ext_resource type="Script" uid="uid://ba5eookig5sks" path="res://resources/items/document_data.gd" id="1_docdt"]
+[ext_resource type="Texture2D" path="res://assets/ui/inventory/item_icons/item_maintenance_log.png" id="2_icon"]
 
 [resource]
 script = ExtResource("1_docdt")
@@ -10,5 +11,6 @@ revealed_requirements = PackedStringArray("Each VanGrid unit has a serial number
 id = &"vangrid_service_log"
 display_name = "VanGrid Service Log"
 description = "A worn service log from the maintenance bay."
+icon = ExtResource("2_icon")
 category = 1
 metadata/_custom_type_script = "uid://ba5eookig5sks"

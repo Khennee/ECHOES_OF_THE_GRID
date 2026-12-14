@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="DocumentData" format=3]
+
+[ext_resource type="Script" uid="uid://ba5eookig5sks" path="res://resources/items/document_data.gd" id="1_docdt"]
+[ext_resource type="Texture2D" path="res://assets/ui/inventory/item_icons/item_intake_memo.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1_docdt")
+source_location = "Storage Receiving"
+content = "Every recovered power core gets its own intake tag before it goes on the shelf. Write down the core's tag number, charge capacity and condition. Cores without a tag cannot be stored."
+revealed_requirements = PackedStringArray("Each power core has its own intake tag number", "Record charge capacity and condition")
+id = &"storage_intake_memo"
+display_name = "Storage Intake Memo"
+description = "A memo pinned at the storage receiving desk."
+icon = ExtResource("2_icon")
+category = 1
+metadata/_custom_type_script = "uid://ba5eookig5sks"

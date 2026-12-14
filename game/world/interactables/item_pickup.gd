@@ -4,6 +4,10 @@ extends Area2D
 signal collected(item: ItemData)
 
 @export var item: ItemData
+## Optional world sprite, shown at full size. Without it, the item's icon is used.
+@export var prop_texture: Texture2D
+## Optional sound played when the item is collected.
+@export var pickup_sound: AudioStream
 
 var _player_in_range := false
 
@@ -14,7 +18,10 @@ func _ready() -> void:
 	add_to_group(&"pickups")
 	body_entered.connect(_on_body_entered)
 	body_exited.connect(_on_body_exited)
-	if item != null and item.icon != null:
+	if prop_texture != null:
+		_sprite.texture = prop_texture
+		_sprite.scale = Vector2.ONE
+	elif item != null and item.icon != null:
 		_sprite.texture = item.icon
 
 
@@ -31,6 +38,8 @@ func is_player_in_range() -> bool:
 func collect() -> void:
 	if item == null:
 		return
+	if pickup_sound != null:
+		AudioManager.play_sfx(pickup_sound)
 	collected.emit(item)
 	queue_free()
 
