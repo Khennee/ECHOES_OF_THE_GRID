@@ -9,6 +9,7 @@ var _pickup: ItemPickup
 
 
 func before_each() -> void:
+	PlayerData.reset()
 	_grid = GRID_SCENE.instantiate()
 	add_child_autofree(_grid)
 	_player = _grid.get_node("CharacterBody2D")
@@ -16,6 +17,7 @@ func before_each() -> void:
 
 
 func after_each() -> void:
+	PlayerData.reset()
 	get_tree().paused = false
 
 

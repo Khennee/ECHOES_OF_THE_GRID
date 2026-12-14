@@ -22,6 +22,7 @@ buses/default_bus_layout="uid://cweaysucjb4fx"
 [autoload]
 
 AudioManager="*res://core/autoload/audio_manager.gd"
+PlayerData="*res://core/autoload/player_data.gd"
 
 [debug]
 

@@ -10,6 +10,7 @@ var _player: Node
 
 
 func before_each() -> void:
+	PlayerData.reset()
 	_grid = GRID_SCENE.instantiate()
 	add_child_autofree(_grid)
 	_ui = _grid.get_node("InventoryUI")
@@ -17,6 +18,7 @@ func before_each() -> void:
 
 
 func after_each() -> void:
+	PlayerData.reset()
 	get_tree().paused = false
 
 
