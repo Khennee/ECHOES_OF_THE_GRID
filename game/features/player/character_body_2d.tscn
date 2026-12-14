@@ -160,8 +160,11 @@ script = ExtResource("1_5u8j7")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1120635367]
 sprite_frames = SubResource("SpriteFrames_u716c")
-animation = &"idle_back"
+animation = &"idle_side"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1050865968]
 position = Vector2(0, 1)
 shape = SubResource("CapsuleShape2D_wri1b")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1843761369]
+zoom = Vector2(0.9, 0.9)
