@@ -7,6 +7,7 @@ signal state_changed(new_state: State)
 enum State { CLOSED, OPEN, LOCKED }
 
 @export var initial_state: State = State.CLOSED
+@export var blocker_shape: CollisionShape2D
 
 var state: State = State.CLOSED
 
@@ -14,6 +15,7 @@ var state: State = State.CLOSED
 func _ready() -> void:
 	super()
 	state = initial_state
+	state_changed.connect(_update_blocker)
 	state_changed.emit(state)
 
 
@@ -43,3 +45,9 @@ func _set_state(new_state: State) -> void:
 		return
 	state = new_state
 	state_changed.emit(state)
+
+
+func _update_blocker(new_state: State) -> void:
+	if blocker_shape == null:
+		return
+	blocker_shape.set_deferred("disabled", new_state == State.OPEN)

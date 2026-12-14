@@ -8,8 +8,9 @@ size = Vector2(24, 40)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_nnw26"]
 size = Vector2(16, 32)
 
-[node name="Door" type="Area2D" unique_id=1906948822]
+[node name="Door" type="Area2D" unique_id=1906948822 node_paths=PackedStringArray("blocker_shape")]
 script = ExtResource("1_1u8oy")
+blocker_shape = NodePath("Blocker/BlockerShape")
 
 [node name="Placeholder" type="ColorRect" parent="." unique_id=2079785622]
 offset_left = -8.0
