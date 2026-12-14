@@ -86,6 +86,37 @@ func test_cancel_does_nothing_when_closed() -> void:
 	assert_signal_not_emitted(_screen, "closed")
 
 
+# --- sounds ---
+
+
+func test_opening_plays_open_sound() -> void:
+	_press_action(&"toggle_inventory")
+
+	var player: AudioStreamPlayer = _ui.get_node("SfxPlayer")
+	assert_eq(player.stream, InventoryUI.OPEN_SOUND, "Opening should play the open sound")
+
+
+func test_closing_plays_close_sound() -> void:
+	_press_action(&"toggle_inventory")
+	_press_action(&"toggle_inventory")
+
+	var player: AudioStreamPlayer = _ui.get_node("SfxPlayer")
+	assert_eq(player.stream, InventoryUI.CLOSE_SOUND, "Closing should play the close sound")
+
+
+func test_sounds_use_sfx_bus() -> void:
+	var player: AudioStreamPlayer = _ui.get_node("SfxPlayer")
+	assert_eq(player.bus, &"SFX", "SFX volume setting should apply to inventory sounds")
+
+
+func test_sound_player_keeps_running_while_paused() -> void:
+	_press_action(&"toggle_inventory")
+
+	var player: AudioStreamPlayer = _ui.get_node("SfxPlayer")
+	assert_true(get_tree().paused, "Opening pauses the game")
+	assert_true(player.can_process(), "Open sound must not freeze with the paused game")
+
+
 # --- inventory pass-through ---
 
 
