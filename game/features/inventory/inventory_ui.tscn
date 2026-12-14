@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://b6kki6e1gdrwk" path="res://features/inventory/inventory_ui.gd" id="1_oxdmm"]
 [ext_resource type="PackedScene" uid="uid://dk8wc5itd8dbs" path="res://features/inventory/inventory_screen.tscn" id="2_bsn2l"]
+[ext_resource type="Theme" uid="uid://b1x4yo5c0n6rx" path="res://features/inventory/inventory_theme.tres" id="3_thm01"]
 
 [node name="InventoryUI" type="CanvasLayer" unique_id=804893675]
 process_mode = 3
@@ -12,11 +13,16 @@ unique_name_in_owner = true
 
 [node name="InventoryButton" type="Button" parent="." unique_id=1083504398]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(80, 80)
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -83.0
-offset_bottom = 31.0
+offset_left = -96.0
+offset_top = 16.0
+offset_right = -16.0
+offset_bottom = 96.0
 grow_horizontal = 0
+tooltip_text = "Inventory (I)"
 focus_mode = 0
-text = "Inventory"
+theme = ExtResource("3_thm01")
+theme_type_variation = &"InventoryHudButton"
