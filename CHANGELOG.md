@@ -26,6 +26,11 @@ The format is based on Keep a Changelog, and the project follows Semantic Versio
 - Environment diagnostic and generated build cleanup utilities.
 - Development standards and developer handbook.
 - Contribution guidelines.
+- Basic inventory with Equipment and Documents tabs, item details, and an empty state.
+- Inventory controls using the I key, Esc, and a HUD button, with the game paused while the inventory is open.
+- Pixel-art inventory interface theme with a holographic Object Profile panel.
+- Inventory open and close sound effects.
+- Inventory unit and integration tests.
 
 ### Changed
 
