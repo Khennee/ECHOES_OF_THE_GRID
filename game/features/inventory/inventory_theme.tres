@@ -66,6 +66,17 @@ texture_margin_top = 16.0
 texture_margin_right = 80.0
 texture_margin_bottom = 16.0
 
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_hbf01"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_hbh01"]
+texture = ExtResource("16_hbh01")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_hbp01"]
+texture = ExtResource("17_hbp01")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_hbn01"]
+texture = ExtResource("15_hbn01")
+
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_icf01"]
 content_margin_left = 16.0
 content_margin_top = 4.0
@@ -146,17 +157,6 @@ texture_margin_left = 16.0
 texture_margin_top = 16.0
 texture_margin_right = 24.0
 texture_margin_bottom = 12.0
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_hbn01"]
-texture = ExtResource("15_hbn01")
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_hbh01"]
-texture = ExtResource("16_hbh01")
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_hbp01"]
-texture = ExtResource("17_hbp01")
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_hbf01"]
 
 [resource]
 default_font = ExtResource("2_rdjej")
