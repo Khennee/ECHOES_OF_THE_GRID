@@ -1,0 +1,173 @@
+[gd_scene format=3 uid="uid://dk8wc5itd8dbs"]
+
+[ext_resource type="Theme" uid="uid://b1x4yo5c0n6rx" path="res://features/inventory/inventory_theme.tres" id="1_8yafu"]
+[ext_resource type="Script" uid="uid://c517p8dixg11k" path="res://features/inventory/inventory_screen.gd" id="1_ej2ax"]
+[ext_resource type="Texture2D" uid="uid://cjf2r4mgdusly" path="res://assets/ui/inventory/icon_category_equipment.png" id="2_ieq01"]
+[ext_resource type="Texture2D" uid="uid://bhfktccvks48c" path="res://assets/ui/inventory/icon_category_documents.png" id="3_idc01"]
+[ext_resource type="Texture2D" uid="uid://bewby210jx637" path="res://assets/ui/inventory/inventory_divider.png" id="4_div01"]
+
+[node name="InventoryScreen" type="Control" unique_id=1699586740]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_8yafu")
+script = ExtResource("1_ej2ax")
+metadata/_edit_use_anchors_ = true
+
+[node name="Dimmer" type="ColorRect" parent="." unique_id=402170540]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.06666667, 0.09411765, 0.15294118, 0.74509805)
+metadata/_edit_use_anchors_ = true
+
+[node name="Frame" type="PanelContainer" parent="." unique_id=299054053]
+custom_minimum_size = Vector2(1040, 568)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"InventoryFrame"
+
+[node name="Margin" type="MarginContainer" parent="Frame" unique_id=659645127]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="Layout" type="VBoxContainer" parent="Frame/Margin" unique_id=1183746201]
+layout_mode = 2
+
+[node name="Header" type="HBoxContainer" parent="Frame/Margin/Layout" unique_id=1527390846]
+layout_mode = 2
+
+[node name="HeaderPanel" type="PanelContainer" parent="Frame/Margin/Layout/Header" unique_id=1748302915]
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"InventoryHeader"
+
+[node name="Title" type="Label" parent="Frame/Margin/Layout/Header/HeaderPanel" unique_id=874120395]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "INVENTORY"
+vertical_alignment = 1
+
+[node name="CloseButton" type="Button" parent="Frame/Margin/Layout/Header" unique_id=2039417658]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+size_flags_vertical = 4
+tooltip_text = "Close (Esc)"
+theme_type_variation = &"InventoryCloseButton"
+
+[node name="CategoryTabs" type="TabBar" parent="Frame/Margin/Layout" unique_id=77057712]
+unique_name_in_owner = true
+layout_mode = 2
+current_tab = 0
+tab_count = 2
+tab_0/title = "EQUIPMENT"
+tab_0/icon = ExtResource("2_ieq01")
+tab_1/title = "DOCUMENTS"
+tab_1/icon = ExtResource("3_idc01")
+
+[node name="Divider" type="TextureRect" parent="Frame/Margin/Layout" unique_id=1630458821]
+layout_mode = 2
+texture = ExtResource("4_div01")
+stretch_mode = 3
+
+[node name="Body" type="HBoxContainer" parent="Frame/Margin/Layout" unique_id=603743413]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 16
+
+[node name="ListArea" type="PanelContainer" parent="Frame/Margin/Layout/Body" unique_id=1273061887]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"InventoryList"
+
+[node name="ItemList" type="ItemList" parent="Frame/Margin/Layout/Body/ListArea" unique_id=1144980847]
+unique_name_in_owner = true
+layout_mode = 2
+fixed_icon_size = Vector2i(64, 64)
+
+[node name="EmptyLabel" type="Label" parent="Frame/Margin/Layout/Body/ListArea" unique_id=758253526]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.13333334, 0.827451, 0.93333334, 1)
+text = "NO ITEMS RECOVERED"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DetailsPanel" type="PanelContainer" parent="Frame/Margin/Layout/Body" unique_id=1904377162]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.5
+theme_type_variation = &"InventoryDetails"
+
+[node name="Details" type="VBoxContainer" parent="Frame/Margin/Layout/Body/DetailsPanel" unique_id=1385084824]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="ProfileRow" type="HBoxContainer" parent="Frame/Margin/Layout/Body/DetailsPanel/Details" unique_id=1517790346]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="IconFrame" type="PanelContainer" parent="Frame/Margin/Layout/Body/DetailsPanel/Details/ProfileRow" unique_id=1288143077]
+layout_mode = 2
+size_flags_vertical = 0
+theme_type_variation = &"InventoryIconFrame"
+
+[node name="DetailIcon" type="TextureRect" parent="Frame/Margin/Layout/Body/DetailsPanel/Details/ProfileRow/IconFrame" unique_id=246059214]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ProfileText" type="VBoxContainer" parent="Frame/Margin/Layout/Body/DetailsPanel/Details/ProfileRow" unique_id=1772205938]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 16
+
+[node name="ProfileLabel" type="Label" parent="Frame/Margin/Layout/Body/DetailsPanel/Details/ProfileRow/ProfileText" unique_id=1093526741]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.13333334, 0.827451, 0.93333334, 1)
+text = "OBJECT PROFILE"
+
+[node name="DetailName" type="Label" parent="Frame/Margin/Layout/Body/DetailsPanel/Details/ProfileRow/ProfileText" unique_id=180168708]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8980392, 0.90588236, 0.92156863, 1)
+autowrap_mode = 2
+
+[node name="DetailDivider" type="TextureRect" parent="Frame/Margin/Layout/Body/DetailsPanel/Details" unique_id=1360662859]
+custom_minimum_size = Vector2(0, 12)
+clip_contents = true
+layout_mode = 2
+texture = ExtResource("4_div01")
+expand_mode = 1
+stretch_mode = 3
+
+[node name="DetailDescription" type="Label" parent="Frame/Margin/Layout/Body/DetailsPanel/Details" unique_id=1877188701]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.72156864, 0.76862746, 0.84705883, 1)
+theme_override_constants/line_spacing = 6
+autowrap_mode = 2
