@@ -26,6 +26,17 @@ The format is based on Keep a Changelog, and the project follows Semantic Versio
 - Environment diagnostic and generated build cleanup utilities.
 - Development standards and developer handbook.
 - Contribution guidelines.
+- Basic inventory with Equipment and Documents tabs, item details, and an empty state.
+- Inventory controls using the I key, Esc, and a HUD button, with the game paused while the inventory is open.
+- Pixel-art inventory interface theme with a holographic Object Profile panel.
+- Inventory open and close sound effects.
+- Inventory unit and integration tests.
+- Collectible documents with a source location, readable content, and revealed requirements.
+- Document pickups in the Grid using the E key, with world props and a pickup sound.
+- VanGrid Service Log and Storage Intake Memo sample documents.
+- Scrollable document text in the inventory details panel.
+- PlayerData autoload that keeps the player's inventory across scene changes.
+- Document collection, pickup, and persistence tests.
 
 ### Changed
 
