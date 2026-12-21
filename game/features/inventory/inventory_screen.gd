@@ -15,6 +15,7 @@ var _shown_items: Array[ItemData] = []
 @onready var _empty_label: Label = %EmptyLabel
 @onready var _detail_icon: TextureRect = %DetailIcon
 @onready var _detail_name: Label = %DetailName
+@onready var _detail_source: Label = %DetailSource
 @onready var _detail_description: Label = %DetailDescription
 
 
@@ -70,12 +71,21 @@ func _refresh() -> void:
 func _show_details(item: ItemData) -> void:
 	_detail_icon.texture = item.icon
 	_detail_name.text = item.display_name
-	_detail_description.text = item.description
+	if item is DocumentData:
+		var document := item as DocumentData
+		_detail_source.text = "Found at: " + document.source_location
+		_detail_source.show()
+		_detail_description.text = document.content
+	else:
+		_detail_source.hide()
+		_detail_description.text = item.description
 
 
 func _clear_details() -> void:
 	_detail_icon.texture = null
 	_detail_name.text = ""
+	_detail_source.text = ""
+	_detail_source.hide()
 	_detail_description.text = ""
 
 

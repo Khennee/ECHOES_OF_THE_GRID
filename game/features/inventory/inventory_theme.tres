@@ -158,6 +158,26 @@ texture_margin_top = 16.0
 texture_margin_right = 24.0
 texture_margin_bottom = 12.0
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vsb01"]
+content_margin_left = 3.0
+content_margin_right = 3.0
+bg_color = Color(0.043137256, 0.18039216, 0.22745098, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vsg01"]
+content_margin_left = 3.0
+content_margin_right = 3.0
+bg_color = Color(0.05490196, 0.45490196, 0.5647059, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vsh01"]
+content_margin_left = 3.0
+content_margin_right = 3.0
+bg_color = Color(0.13333334, 0.827451, 0.93333334, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vsp01"]
+content_margin_left = 3.0
+content_margin_right = 3.0
+bg_color = Color(0.64705884, 0.9529412, 0.9882353, 1)
+
 [resource]
 default_font = ExtResource("2_rdjej")
 default_font_size = 12
@@ -208,3 +228,8 @@ TabBar/styles/tab_focus = SubResource("StyleBoxEmpty_tbf01")
 TabBar/styles/tab_hovered = SubResource("StyleBoxTexture_tbh01")
 TabBar/styles/tab_selected = SubResource("StyleBoxTexture_tba01")
 TabBar/styles/tab_unselected = SubResource("StyleBoxTexture_tbi01")
+VScrollBar/styles/grabber = SubResource("StyleBoxFlat_vsg01")
+VScrollBar/styles/grabber_highlight = SubResource("StyleBoxFlat_vsh01")
+VScrollBar/styles/grabber_pressed = SubResource("StyleBoxFlat_vsp01")
+VScrollBar/styles/scroll = SubResource("StyleBoxFlat_vsb01")
+VScrollBar/styles/scroll_focus = SubResource("StyleBoxFlat_vsb01")

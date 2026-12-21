@@ -31,6 +31,12 @@ The format is based on Keep a Changelog, and the project follows Semantic Versio
 - Pixel-art inventory interface theme with a holographic Object Profile panel.
 - Inventory open and close sound effects.
 - Inventory unit and integration tests.
+- Collectible documents with a source location, readable content, and revealed requirements.
+- Document pickups in the Grid using the E key, with world props and a pickup sound.
+- VanGrid Service Log and Storage Intake Memo sample documents.
+- Scrollable document text in the inventory details panel.
+- PlayerData autoload that keeps the player's inventory across scene changes.
+- Document collection, pickup, and persistence tests.
 
 ### Changed
 

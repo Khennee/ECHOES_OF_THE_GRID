@@ -4,6 +4,12 @@
 [ext_resource type="Script" uid="uid://7l74a1skrkan" path="res://world/grid/grid.gd" id="1_lfabw"]
 [ext_resource type="Texture2D" uid="uid://n1uxrpsx306x" path="res://assets/tilemap/bg.png" id="2_a8j6q"]
 [ext_resource type="PackedScene" uid="uid://j70lwk4ft4fj" path="res://features/inventory/inventory_ui.tscn" id="3_usu1p"]
+[ext_resource type="PackedScene" path="res://world/interactables/item_pickup.tscn" id="4_pickup"]
+[ext_resource type="Resource" path="res://resources/documents/vangrid_service_log.tres" id="5_svclog"]
+[ext_resource type="Resource" path="res://resources/documents/storage_intake_memo.tres" id="6_memo"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/documents/prop_datapad.png" id="7_padprop"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/documents/prop_memo.png" id="8_memoprop"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/document_pickup.wav" id="9_docsfx"]
 [ext_resource type="Texture2D" uid="uid://cs447r7vs0fa2" path="res://assets/tilemap/tileset_sf_Modified.png" id="6_7xrfl"]
 [ext_resource type="Texture2D" uid="uid://yb5ig1utu5q7" path="res://assets/tilemap/spaceship_final_sprite.png" id="6_it823"]
 [ext_resource type="Texture2D" uid="uid://c57uplsl38moi" path="res://assets/tilemap/horizontal clamp - final sprite.png" id="7_206ug"]
@@ -16330,6 +16336,20 @@ texture = ExtResource("7_206ug")
 position = Vector2(4218, 1544)
 scale = Vector2(3, -3)
 texture = ExtResource("7_206ug")
+
+[node name="VanGridServiceLog" parent="." instance=ExtResource("4_pickup")]
+position = Vector2(5560, 1110)
+scale = Vector2(2.5, 2.5)
+item = ExtResource("5_svclog")
+prop_texture = ExtResource("7_padprop")
+pickup_sound = ExtResource("9_docsfx")
+
+[node name="StorageIntakeMemo" parent="." instance=ExtResource("4_pickup")]
+position = Vector2(5560, 1250)
+scale = Vector2(2.5, 2.5)
+item = ExtResource("6_memo")
+prop_texture = ExtResource("8_memoprop")
+pickup_sound = ExtResource("9_docsfx")
 
 [node name="InventoryUI" parent="." unique_id=804893675 instance=ExtResource("3_usu1p")]
 
