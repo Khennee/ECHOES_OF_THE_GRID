@@ -159,6 +159,7 @@ height = 24.0
 script = ExtResource("1_5u8j7")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1120635367]
+light_mask = 0
 sprite_frames = SubResource("SpriteFrames_u716c")
 animation = &"walk_side"
 
