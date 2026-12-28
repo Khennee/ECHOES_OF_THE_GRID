@@ -155,6 +155,59 @@ animations = [{
 radius = 6.0
 height = 24.0
 
+[sub_resource type="GDScript" id="GDScript_igleu"]
+script/source = "extends Camera2D
+
+@export var tilemap_layer: TileMapLayer
+
+func _ready() -> void:
+	if tilemap_layer:
+		set_camera_limits()
+
+func set_camera_limits() -> void:
+	# Get the bounding rectangle of used tiles in grid coordinates
+	var map_rect: Rect2i = tilemap_layer.get_used_rect()
+	var tile_size: Vector2i = tilemap_layer.tile_set.tile_size
+	
+	# Convert grid coordinates to pixel coordinates
+	var world_rect := Rect2i(
+		map_rect.position * tile_size,
+		map_rect.size * tile_size
+	)
+	
+	var viewport_size := get_viewport_rect().size / zoom
+	
+	# Center horizontally if the room is narrower than the screen
+	if world_rect.size.x < viewport_size.x:
+		var center_x := world_rect.position.x + (world_rect.size.x / 2.0)
+		limit_left = int(center_x - (viewport_size.x / 2.0))
+		limit_right = int(center_x + (viewport_size.x / 2.0))
+	else:
+		limit_left = world_rect.position.x
+		limit_right = world_rect.end.x
+		
+	# Center vertically if the room is shorter than the screen
+	if world_rect.size.y < viewport_size.y:
+		var center_y := world_rect.position.y + (world_rect.size.y / 2.0)
+		limit_top = int(center_y - (viewport_size.y / 2.0))
+		limit_bottom = int(center_y + (viewport_size.y / 2.0))
+	else:
+		limit_top = world_rect.position.y
+		limit_bottom = world_rect.end.y
+"
+
+[sub_resource type="Gradient" id="Gradient_sxdx7"]
+offsets = PackedFloat32Array(0, 0.25532806, 0.3168035, 0.48893464)
+colors = PackedColorArray(1, 1, 1, 1, 0.6, 0.6, 0.6, 1, 0.29, 0.29, 0.29, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_igleu"]
+gradient = SubResource("Gradient_sxdx7")
+width = 512
+height = 512
+use_hdr = true
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
 [node name="CharacterBody2D" type="CharacterBody2D" unique_id=92173969 groups=["player"]]
 script = ExtResource("1_5u8j7")
 
@@ -174,4 +227,11 @@ position = Vector2(0, 1)
 shape = SubResource("CapsuleShape2D_wri1b")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1843761369]
-zoom = Vector2(1.1, 1.1)
+script = SubResource("GDScript_igleu")
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=1671425239]
+position = Vector2(4.8804286e-05, 2.400031)
+color = Color(0.98, 0.9506, 0.78400004, 0.9411765)
+energy = 2.0
+shadow_enabled = true
+texture = SubResource("GradientTexture2D_igleu")
