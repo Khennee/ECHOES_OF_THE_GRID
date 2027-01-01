@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="ComponentData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/ui/inventory/item_icons/item_power_core.png" id="1_ewpgo"]
+[ext_resource type="Script" path="res://resources/items/component_data.gd" id="2_htbmq"]
+[ext_resource type="Script" path="res://resources/items/component_property.gd" id="3_nrkjc"]
+
+[sub_resource type="Resource" id="Resource_h5n7t"]
+script = ExtResource("3_nrkjc")
+label = "Model"
+value = "PC-7 Cell"
+
+[sub_resource type="Resource" id="Resource_a8q0x"]
+script = ExtResource("3_nrkjc")
+label = "Condition"
+value = "Cracked casing"
+
+[sub_resource type="Resource" id="Resource_6b73f"]
+script = ExtResource("3_nrkjc")
+label = "Manufacturer"
+value = "VanGrid Works"
+
+[resource]
+script = ExtResource("2_htbmq")
+visible_properties = Array[ExtResource("3_nrkjc")]([SubResource("Resource_h5n7t"), SubResource("Resource_a8q0x"), SubResource("Resource_6b73f")])
+id = &"inspected_power_core"
+display_name = "Power Core"
+description = "A recovered power core for inspection tests."
+icon = ExtResource("1_ewpgo")
