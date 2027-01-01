@@ -10,6 +10,7 @@ var inventory: Inventory:
 
 func _ready() -> void:
 	_inventory_ui.set_inventory(inventory)
+	_inventory_ui.set_document_log(PlayerData.document_log)
 	for node in get_tree().get_nodes_in_group(&"pickups"):
 		if node is ItemPickup and is_ancestor_of(node):
 			_setup_pickup(node as ItemPickup)

@@ -122,7 +122,7 @@ theme_type_variation = &"InventoryDetails"
 
 [node name="Details" type="VBoxContainer" parent="Frame/Margin/Layout/Body/DetailsPanel" unique_id=1385084824]
 layout_mode = 2
-theme_override_constants/separation = 16
+theme_override_constants/separation = 8
 
 [node name="ProfileRow" type="HBoxContainer" parent="Frame/Margin/Layout/Body/DetailsPanel/Details" unique_id=1517790346]
 layout_mode = 2
@@ -135,7 +135,7 @@ theme_type_variation = &"InventoryIconFrame"
 
 [node name="DetailIcon" type="TextureRect" parent="Frame/Margin/Layout/Body/DetailsPanel/Details/ProfileRow/IconFrame" unique_id=246059214]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(128, 128)
+custom_minimum_size = Vector2(64, 64)
 layout_mode = 2
 expand_mode = 1
 stretch_mode = 5
@@ -156,7 +156,7 @@ layout_mode = 2
 theme_override_colors/font_color = Color(0.8980392, 0.90588236, 0.92156863, 1)
 autowrap_mode = 2
 
-[node name="DetailSource" type="Label" parent="Frame/Margin/Layout/Body/DetailsPanel/Details" unique_id=1426705913]
+[node name="DetailSource" type="Label" parent="Frame/Margin/Layout/Body/DetailsPanel/Details/ProfileRow/ProfileText" unique_id=1426705913]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.9607843, 0.61960787, 0.043137256, 1)
@@ -170,15 +170,46 @@ texture = ExtResource("4_div01")
 expand_mode = 1
 stretch_mode = 3
 
-[node name="DescriptionScroll" type="ScrollContainer" parent="Frame/Margin/Layout/Body/DetailsPanel/Details"]
+[node name="DescriptionScroll" type="ScrollContainer" parent="Frame/Margin/Layout/Body/DetailsPanel/Details" unique_id=1797415896]
 layout_mode = 2
 size_flags_vertical = 3
 horizontal_scroll_mode = 0
 
-[node name="DetailDescription" type="Label" parent="Frame/Margin/Layout/Body/DetailsPanel/Details/DescriptionScroll" unique_id=1877188701]
+[node name="ReadingContent" type="VBoxContainer" parent="Frame/Margin/Layout/Body/DetailsPanel/Details/DescriptionScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 12
+
+[node name="DetailDescription" type="Label" parent="Frame/Margin/Layout/Body/DetailsPanel/Details/DescriptionScroll/ReadingContent" unique_id=1877188701]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.72156864, 0.76862746, 0.84705883, 1)
+theme_override_constants/line_spacing = 6
+autowrap_mode = 2
+
+[node name="RequirementsSection" type="VBoxContainer" parent="Frame/Margin/Layout/Body/DetailsPanel/Details/DescriptionScroll/ReadingContent" unique_id=1270019229]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="RequirementsDivider" type="TextureRect" parent="Frame/Margin/Layout/Body/DetailsPanel/Details/DescriptionScroll/ReadingContent/RequirementsSection" unique_id=844174039]
+custom_minimum_size = Vector2(0, 12)
+clip_contents = true
+layout_mode = 2
+texture = ExtResource("4_div01")
+expand_mode = 1
+stretch_mode = 3
+
+[node name="RequirementsLabel" type="Label" parent="Frame/Margin/Layout/Body/DetailsPanel/Details/DescriptionScroll/ReadingContent/RequirementsSection" unique_id=1401570071]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.13333334, 0.827451, 0.93333334, 1)
+text = "STATION REQUIREMENTS"
+
+[node name="DetailRequirements" type="Label" parent="Frame/Margin/Layout/Body/DetailsPanel/Details/DescriptionScroll/ReadingContent/RequirementsSection" unique_id=980891089]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8980392, 0.90588236, 0.92156863, 1)
 theme_override_constants/line_spacing = 6
 autowrap_mode = 2

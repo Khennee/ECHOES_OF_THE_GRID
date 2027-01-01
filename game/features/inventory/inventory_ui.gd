@@ -35,6 +35,10 @@ func set_inventory(inventory: Inventory) -> void:
 	_screen.set_inventory(inventory)
 
 
+func set_document_log(document_log: DocumentLog) -> void:
+	_screen.set_document_log(document_log)
+
+
 func _on_screen_opened() -> void:
 	_button.hide()
 	get_tree().paused = true
