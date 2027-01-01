@@ -8,6 +8,7 @@ const _TAB_CATEGORIES := [ItemData.Category.EQUIPMENT, ItemData.Category.DOCUMEN
 
 var _inventory: Inventory
 var _shown_items: Array[ItemData] = []
+var _document_log: DocumentLog
 
 @onready var _close_button: Button = %CloseButton
 @onready var _category_tabs: TabBar = %CategoryTabs
@@ -17,6 +18,8 @@ var _shown_items: Array[ItemData] = []
 @onready var _detail_name: Label = %DetailName
 @onready var _detail_source: Label = %DetailSource
 @onready var _detail_description: Label = %DetailDescription
+@onready var _requirements_section: VBoxContainer = %RequirementsSection
+@onready var _detail_requirements: Label = %DetailRequirements
 
 
 func _ready() -> void:
@@ -31,6 +34,10 @@ func set_inventory(inventory: Inventory) -> void:
 	_inventory.item_added.connect(_on_inventory_changed)
 	_inventory.item_removed.connect(_on_inventory_changed)
 	_refresh()
+
+
+func set_document_log(document_log: DocumentLog) -> void:
+	_document_log = document_log
 
 
 func open() -> void:
@@ -76,9 +83,27 @@ func _show_details(item: ItemData) -> void:
 		_detail_source.text = "Found at: " + document.source_location
 		_detail_source.show()
 		_detail_description.text = document.content
+		_show_requirements(document)
+		if _document_log != null:
+			_document_log.mark_read(document)
 	else:
 		_detail_source.hide()
 		_detail_description.text = item.description
+		_hide_requirements()
+
+
+## Lists the document's requirements, one per line. The section stays hidden when there are none.
+func _show_requirements(document: DocumentData) -> void:
+	var lines := PackedStringArray()
+	for requirement in document.revealed_requirements:
+		lines.append("> " + requirement)
+	_detail_requirements.text = "\n".join(lines)
+	_requirements_section.visible = not lines.is_empty()
+
+
+func _hide_requirements() -> void:
+	_detail_requirements.text = ""
+	_requirements_section.hide()
 
 
 func _clear_details() -> void:
@@ -87,6 +112,7 @@ func _clear_details() -> void:
 	_detail_source.text = ""
 	_detail_source.hide()
 	_detail_description.text = ""
+	_hide_requirements()
 
 
 func _on_inventory_changed(_item: ItemData) -> void:

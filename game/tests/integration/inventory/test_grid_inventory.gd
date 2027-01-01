@@ -42,6 +42,22 @@ func test_items_added_to_grid_inventory_appear_on_screen() -> void:
 	assert_eq(item_list.item_count, 1, "Screen should show items from the Grid's inventory")
 
 
+func test_reading_in_the_grid_is_saved_to_player_data() -> void:
+	var service_log: DocumentData = load("res://tests/fixtures/documents/vangrid_service_log.tres")
+	_grid.inventory.add_item(service_log)
+	var screen: InventoryScreen = _ui.get_node("%InventoryScreen")
+	var tabs: TabBar = screen.get_node("%CategoryTabs")
+	var item_list: ItemList = screen.get_node("%ItemList")
+
+	tabs.current_tab = 1
+	item_list.item_selected.emit(0)
+
+	assert_true(
+		PlayerData.document_log.is_read(&"vangrid_service_log"),
+		"The Grid should give the screen the player's document log"
+	)
+
+
 func test_opening_inventory_freezes_player() -> void:
 	assert_true(_player.can_process(), "Player should move before opening")
 

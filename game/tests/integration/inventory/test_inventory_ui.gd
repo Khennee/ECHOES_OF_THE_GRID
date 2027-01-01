@@ -128,3 +128,19 @@ func test_set_inventory_reaches_the_screen() -> void:
 
 	var item_list: ItemList = _screen.get_node("%ItemList")
 	assert_eq(item_list.item_count, 1, "Screen should list the item given to the UI")
+
+
+func test_set_document_log_reaches_the_screen() -> void:
+	var service_log: DocumentData = load("res://tests/fixtures/documents/vangrid_service_log.tres")
+	var inventory := Inventory.new()
+	inventory.add_item(service_log)
+	var document_log := DocumentLog.new()
+	_ui.set_inventory(inventory)
+
+	_ui.set_document_log(document_log)
+	var tabs: TabBar = _screen.get_node("%CategoryTabs")
+	tabs.current_tab = 1
+	var item_list: ItemList = _screen.get_node("%ItemList")
+	item_list.item_selected.emit(0)
+
+	assert_true(document_log.is_read(&"vangrid_service_log"), "Screen should use the UI's log")
